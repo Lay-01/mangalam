@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { Flower2 } from 'lucide-react';
 import Reveal from '../../components/shared/Reveal.jsx';
 import { images } from '../../data/images.js';
@@ -8,11 +9,43 @@ import { images } from '../../data/images.js';
  * left column = "Beauty at Mangalam." + thin gold rule with star
  * flourish at its foot; right = tall arch portrait; caption centered
  * below; two full-width stacked CTAs (solid espresso / outline).
+ * Clicking Book Makeup / Explore Courses shows a micro loading overlay
+ * (~350ms) before navigating.
  * Desktop (>=768px) handled by HomePage's hidden md:contents block.
  */
 export default function MobileHomePage() {
+  const navigate = useNavigate();
+  const [pending, setPending] = useState(null);
+
+  const journeyTitles = {
+    '/services': 'Book Makeup',
+    '/courses': 'Explore Courses',
+  };
+
+  const handleCtaClick = (event, to) => {
+    event.preventDefault();
+    if (pending) return;
+    setPending(to);
+    setTimeout(() => {
+      setPending(null);
+      navigate(to);
+    }, 350);
+  };
+
   return (
     <div className="md:hidden">
+      {pending ? (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-ivory"
+          role="status"
+          aria-label={`Loading ${journeyTitles[pending]}…`}
+        >
+          <p className="font-display text-[18px] font-semibold leading-tight text-espresso">
+            Loading {journeyTitles[pending]}…
+          </p>
+        </div>
+      ) : null}
+
       <section aria-label="Introduction" className="px-5 pt-5">
         {/* Side-by-side hero: left rules + heading, right arch portrait.
             Height is driven by the portrait; the left column stretches
@@ -60,6 +93,7 @@ export default function MobileHomePage() {
             to="/services"
             aria-label="Book Makeup — explore services"
             className="flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-espresso px-5 py-3.5 font-display text-[19px] font-semibold text-cream transition-colors hover:bg-[#5a3528] active:bg-[#33200f]"
+            onClick={(event) => handleCtaClick(event, '/services')}
           >
             Book Makeup
           </Link>
@@ -67,6 +101,7 @@ export default function MobileHomePage() {
             to="/courses"
             aria-label="Explore Courses — view academy courses"
             className="flex min-h-[56px] w-full items-center justify-center rounded-[18px] border-[1.5px] border-espresso bg-transparent px-5 py-3.5 font-display text-[19px] font-semibold text-espresso transition-colors hover:bg-espresso hover:text-cream"
+            onClick={(event) => handleCtaClick(event, '/courses')}
           >
             Explore Courses
           </Link>
