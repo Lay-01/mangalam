@@ -26,11 +26,21 @@ const contactStep1Schema = z.object({
 });
 
 const contactStep2Schema = z.object({
+  serviceType: z.string().min(1, 'Please choose a service type'),
+});
+
+const contactStep3Schema = z.object({
   name: nameSchema,
   mobile: indianMobileSchema,
-  email: optionalEmailSchema,
+  serviceType: z.string().min(1, 'Please choose a service type'),
   message: z.string().trim().max(500, 'Please keep this under 500 characters').optional(),
 });
+
+const SERVICE_TYPES = [
+  { value: 'makeup', label: 'Makeup' },
+  { value: 'academy', label: 'Academy' },
+  { value: 'collaboration', label: 'Collaboration' },
+];
 
 function chipClass(active) {
   return `inline-flex min-h-[40px] items-center justify-center rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-150 ${
@@ -48,10 +58,20 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
   const isCourse = mode === 'course';
 
   const form = useForm({
-    resolver: zodResolver(isCourse ? (step === 1 ? courseStep1Schema : courseStep2Schema) : (step === 1 ? contactStep1Schema : contactStep2Schema)),
+    resolver: zodResolver(
+      isCourse
+        ? step === 1
+          ? courseStep1Schema
+          : courseStep2Schema
+        : step === 1
+        ? contactStep1Schema
+        : step === 2
+        ? contactStep2Schema
+        : contactStep3Schema,
+    ),
     defaultValues: isCourse
       ? { name: '', mobile: '', email: '', courseSlug: presetCourseSlug, message: '' }
-      : { name: '', mobile: '', email: '', message: '' },
+      : { name: '', mobile: '', serviceType: '', message: '' },
   });
   const {
     register,
@@ -63,17 +83,22 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
 
   const courseSlug = watch('courseSlug');
   const selectedCourse = courseSlug ? courses.find((c) => c.slug === courseSlug) : null;
+  const serviceType = watch('serviceType');
 
   const goNext = async () => {
-    const fields = isCourse ? 'courseSlug' : ['name', 'mobile'];
+    const fields = isCourse
+      ? 'courseSlug'
+      : step === 1
+      ? ['name', 'mobile']
+      : 'serviceType';
     const valid = await form.trigger(fields);
     if (valid) {
-      setStep(2);
+      setStep((s) => s + 1);
     }
   };
 
   const goBack = () => {
-    setStep(1);
+    setStep((s) => s - 1);
   };
 
   const onSubmit = async (values) => {
@@ -91,49 +116,54 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
       sendEnquiry('Contact enquiry — Mangalam website', {
         Name: values.name,
         Mobile: values.mobile,
-        Email: values.email,
-        Message: values.message,
+        'Service type': values.serviceType.charAt(0).toUpperCase() + values.serviceType.slice(1),
+        Message: values.message || '—',
       });
     }
   };
 
   const stepper = (
     <div className="flex gap-2 mb-4 justify-center sm:justify-start">
-      {[1, 2].map((num) => (
+      {[1, 2, 3].map((num) => (
         <div key={num} className={`w-full sm:w-[44px] h-1.5 rounded-full ${stepClass(num, step)}`} />
       ))}
     </div>
   );
 
-  // ---- contact mode (2 steps: personal info + submit) ----
-  if (!isCourse) {
+  // ---- course mode (2 steps: choose course + details) ----
+  if (isCourse) {
     return (
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-md mx-auto p-4 sm:p-6">
-        {stepper}
+        <div className="flex gap-2 mb-4 justify-center sm:justify-start">
+          {[1, 2].map((num) => (
+            <div key={num} className={`w-full sm:w-[44px] h-1.5 rounded-full ${stepClass(num, step)}`} />
+          ))}
+        </div>
 
-        {/* step 1: personal info */}
+        {/* step 1: choose course */}
         {step === 1 ? (
           <>
             <div className="grid gap-3 mb-4 sm:grid-cols-2">
-              <TextField
-                id={`${prefix}-name`}
-                label="Full name"
-                required
-                autoComplete="name"
-                placeholder="Your full name"
-                registration={register('name')}
-                error={errors.name?.message}
-              />
-              <TextField
-                id={`${prefix}-mobile`}
-                label="Mobile number"
-                required
-                type="tel"
-                autoComplete="tel"
-                placeholder="10-digit mobile number"
-                registration={register('mobile')}
-                error={errors.mobile?.message}
-              />
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-error mb-2">Preferred course <span className="text-error">*</span></p>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby={`${prefix}-course-label`}>
+                {courses.map((course) => (
+                  <button
+                    key={course.slug}
+                    type="button"
+                    role="radio"
+                    aria-checked={courseSlug === course.slug}
+                    onClick={() => setValue('courseSlug', course.slug, { shouldValidate: true })}
+                    className={chipClass(courseSlug === course.slug)}
+                  >
+                    {course.title}
+                  </button>
+                ))}
+              </div>
+              {errors.courseSlug ? (
+                <p role="alert" className="mt-1.5 text-[13px] font-medium text-error">
+                  {errors.courseSlug.message}
+                </p>
+              ) : null}
             </div>
 
             <Button
@@ -147,10 +177,15 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
           </>
         ) : null}
 
-        {/* step 2: details + submit */}
+        {/* step 2: course details + submit */}
         {step === 2 ? (
           <>
             <div className="grid gap-3 mb-4 sm:grid-cols-2">
+              {selectedCourse ? (
+                <p className="rounded-xl border border-line bg-beige px-4 py-3 text-[14px] text-espresso">
+                  Course: <strong>{selectedCourse.title}</strong>
+                </p>
+              ) : null}
               <TextField
                 id={`${prefix}-name`}
                 label="Full name"
@@ -183,7 +218,7 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
                 id={`${prefix}-message`}
                 label="Message (optional)"
                 rows={3}
-                placeholder="How can Mangalam help you?"
+                placeholder="Anything you would like the academy to know…"
                 registration={register('message')}
                 error={errors.message?.message}
               />
@@ -206,7 +241,7 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
                 className="w-full sm:w-auto rounded-xl py-3 font-semibold text-espresso transition-colors hover:bg-espresso active:bg-[#33200f]"
               >
                 <MessageCircle className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
-                {isSubmitting ? 'Preparing…' : 'Send Enquiry on WhatsApp'}
+                {isSubmitting ? 'Preparing…' : 'Request a Callback'}
               </Button>
             </div>
           </>
@@ -215,57 +250,15 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
     );
   }
 
-  // ---- course mode (2 steps: choose course + details) ----
+  // ---- contact mode (3 steps: name+mobile → service type → message) ----
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-md mx-auto p-4 sm:p-6">
       {stepper}
 
-      {/* step 1: choose course */}
+      {/* step 1: name + mobile */}
       {step === 1 ? (
         <>
           <div className="grid gap-3 mb-4 sm:grid-cols-2">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-error mb-2">Preferred course <span className="text-error">*</span></p>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby={`${prefix}-course-label`}>
-              {courses.map((course) => (
-                <button
-                  key={course.slug}
-                  type="button"
-                  role="radio"
-                  aria-checked={courseSlug === course.slug}
-                  onClick={() => setValue('courseSlug', course.slug, { shouldValidate: true })}
-                  className={chipClass(courseSlug === course.slug)}
-                >
-                  {course.title}
-                </button>
-              ))}
-            </div>
-            {errors.courseSlug ? (
-              <p role="alert" className="mt-1.5 text-[13px] font-medium text-error">
-                {errors.courseSlug.message}
-              </p>
-            ) : null}
-          </div>
-
-          <Button
-            type="button"
-            variant="primary"
-            onClick={goNext}
-            className="w-full sm:w-auto rounded-xl py-3 font-semibold text-espresso transition-colors hover:bg-espresso active:bg-[#33200f]"
-          >
-            Continue
-          </Button>
-        </>
-      ) : null}
-
-      {/* step 2: course details + submit */}
-      {step === 2 ? (
-        <>
-          <div className="grid gap-3 mb-4 sm:grid-cols-2">
-            {selectedCourse ? (
-              <p className="rounded-xl border border-line bg-beige px-4 py-3 text-[14px] text-espresso">
-                Course: <strong>{selectedCourse.title}</strong>
-              </p>
-            ) : null}
             <TextField
               id={`${prefix}-name`}
               label="Full name"
@@ -285,20 +278,63 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
               registration={register('mobile')}
               error={errors.mobile?.message}
             />
-            <TextField
-              id={`${prefix}-email`}
-              label="Email address"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              registration={register('email')}
-              error={errors.email?.message}
-            />
+          </div>
+
+          <Button
+            type="button"
+            variant="primary"
+            onClick={goNext}
+            className="w-full sm:w-auto rounded-xl py-3 font-semibold text-espresso transition-colors hover:bg-espresso active:bg-[#33200f]"
+          >
+            Continue
+          </Button>
+        </>
+      ) : null}
+
+      {/* step 2: service type chips */}
+      {step === 2 ? (
+        <>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-error mb-3">Service type <span className="text-error">*</span></p>
+          <div className="flex flex-wrap gap-2 mb-4" role="radiogroup" aria-labelledby={`${prefix}-service-label`}>
+            {SERVICE_TYPES.map((svc) => (
+              <button
+                key={svc.value}
+                type="button"
+                role="radio"
+                aria-checked={serviceType === svc.value}
+                onClick={() => setValue('serviceType', svc.value, { shouldValidate: true })}
+                className={chipClass(serviceType === svc.value)}
+              >
+                {svc.label}
+              </button>
+            ))}
+          </div>
+          {errors.serviceType ? (
+            <p role="alert" className="mt-1.5 text-[13px] font-medium text-error">
+              {errors.serviceType.message}
+            </p>
+          ) : null}
+
+          <Button
+            type="button"
+            variant="primary"
+            onClick={goNext}
+            className="w-full sm:w-auto rounded-xl py-3 font-semibold text-espresso transition-colors hover:bg-espresso active:bg-[#33200f]"
+          >
+            Continue
+          </Button>
+        </>
+      ) : null}
+
+      {/* step 3: optional message + submit */}
+      {step === 3 ? (
+        <>
+          <div className="grid gap-3 mb-4">
             <TextAreaField
               id={`${prefix}-message`}
               label="Message (optional)"
-              rows={3}
-              placeholder="Anything you would like the academy to know…"
+              rows={4}
+              placeholder="Anything you'd like to add…"
               registration={register('message')}
               error={errors.message?.message}
             />
@@ -321,7 +357,7 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
               className="w-full sm:w-auto rounded-xl py-3 font-semibold text-espresso transition-colors hover:bg-espresso active:bg-[#33200f]"
             >
               <MessageCircle className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
-              {isSubmitting ? 'Preparing…' : 'Request a Callback'}
+              {isSubmitting ? 'Preparing…' : 'Send Enquiry on WhatsApp'}
             </Button>
           </div>
         </>
