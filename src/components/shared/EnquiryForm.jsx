@@ -28,16 +28,9 @@ const courseStep2Schema = z.object({
 
 const contactSchema = z.object({
   name: nameSchema,
-  mobile: z
-    .string()
-    .trim()
-    .refine(
-      (value) => value === '' || /^(\+91[\s-]?)?[6-9]\d{9}$/.test(value),
-      'Enter a valid 10-digit Indian mobile number',
-    )
-    .optional(),
+  mobile: indianMobileSchema,
   email: optionalEmailSchema,
-  message: z.string().trim().min(1, 'Please write a message').max(1000, 'Please keep this under 1000 characters'),
+  message: z.string().trim().max(500, 'Please keep this under 500 characters').optional(),
 });
 
 function chipClass(active) {
@@ -111,8 +104,8 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
 
   if (!isCourse) {
     return (
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+        <div className="space-y-3">
           <TextField
             id={`${prefix}-name`}
             label="Full name"
@@ -122,36 +115,38 @@ export default function EnquiryForm({ mode = 'course', presetCourseSlug = '', id
             registration={register('name')}
             error={errors.name?.message}
           />
-          <TextField
-            id={`${prefix}-mobile`}
-            label="Mobile number (optional)"
-            type="tel"
-            autoComplete="tel"
-            placeholder="10-digit mobile number"
-            registration={register('mobile')}
-            error={errors.mobile?.message}
+          <div className="grid gap-2 sm:grid-cols-2">
+            <TextField
+              id={`${prefix}-mobile`}
+              label="Mobile number (required)"
+              type="tel"
+              required
+              autoComplete="tel"
+              placeholder="10-digit mobile number"
+              registration={register('mobile')}
+              error={errors.mobile?.message}
+            />
+            <TextField
+              id={`${prefix}-email`}
+              label="Email (optional)"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              registration={register('email')}
+              error={errors.email?.message}
+            />
+          </div>
+          <TextAreaField
+            id={`${prefix}-message`}
+            label="Message (optional)"
+            rows={3}
+            placeholder="How can Mangalam help you?"
+            registration={register('message')}
+            error={errors.message?.message}
           />
         </div>
-        <TextField
-          id={`${prefix}-email`}
-          label="Email address (optional)"
-          type="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          registration={register('email')}
-          error={errors.email?.message}
-        />
-        <TextAreaField
-          id={`${prefix}-message`}
-          label="Message"
-          required
-          rows={4}
-          placeholder="How can Mangalam help you?"
-          registration={register('message')}
-          error={errors.message?.message}
-        />
         <EnquiryOutcome status={outcome} />
-        <div>
+        <div className="mt-3">
           <Button type="submit" variant="primary" disabled={isSubmitting} className="w-full sm:w-auto">
             <MessageCircle className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
             {isSubmitting ? 'Preparing…' : 'Send Enquiry on WhatsApp'}
