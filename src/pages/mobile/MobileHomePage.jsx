@@ -43,7 +43,7 @@ export default function MobileHomePage() {
           <p className="font-display text-[20px] font-semibold leading-tight text-espresso">
             Loading {journeyTitles[pending]}…
           </p>
-          {/* Lipstick applicator illustration: gold base + rose tip with a pulse */}
+          {/* Makeup brush animation: rose bristles with a sweep */}
           <svg
             width="56"
             height="112"
@@ -52,20 +52,16 @@ export default function MobileHomePage() {
             aria-hidden="true"
             className="animate-pulse"
           >
-            {/* gold case */}
-            <rect x="10" y="44" width="36" height="62" rx="10" fill="#EBC692" stroke="#42251C" strokeWidth="1.5" />
-            {/* lipstick bullet */}
-            <path
-              d="M20 44V22c0-3 1.4-5 4-6.5C26 9 30 9 32 15.5c2.6 1.5 4 3.5 4 6.5v22z"
-              fill="#C87A7A"
-              stroke="#42251C"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-            {/* neck ring */}
-            <rect x="16" y="52" width="24" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.6" stroke="#42251C" strokeWidth="1" />
+            {/* brush handle */}
+            <rect x="24" y="78" width="8" height="34" rx="4" fill="#42251C" />
+            {/* ferrule */}
+            <rect x="18" y="44" width="20" height="34" rx="6" fill="#BC8F5A" stroke="#42251C" strokeWidth="1.5" />
+            {/* brush head */}
+            <rect x="14" y="8" width="28" height="36" rx="8" fill="#8A6A4B" stroke="#42251C" strokeWidth="1.5" />
+            {/* bristles */}
+            <rect x="14" y="8" width="28" height="10" rx="5" fill="#C87A7A" />
           </svg>
-          <p className="text-center text-[13px] font-medium text-muted">Getting your look ready…</p>
+          <p className="text-center text-[13px] font-medium text-muted">Applying your look…</p>
         </div>
       ) : null}
 
@@ -91,6 +87,13 @@ export default function MobileHomePage() {
                 <p className="mt-3 max-w-[140px] font-display text-[12.5px] font-semibold leading-[1.5] text-muted">
                   Bridal · Party · Academy
                 </p>
+                <Link
+                  to="/contact"
+                  aria-label="Contact Us"
+                  className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-espresso bg-transparent px-5 py-2.5 text-[14px] font-semibold text-espresso transition-colors hover:bg-espresso hover:text-cream"
+                >
+                  Contact Us
+                </Link>
               </div>
             </div>
           </Reveal>
