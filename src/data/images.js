@@ -7,6 +7,7 @@ import eyeDetail from '../assets/images/bridal-eye-makeup-detail.jpg';
 import smilingPortrait from '../assets/images/bridal-smiling-portrait.jpg';
 import bengaliBride from '../assets/images/bengali-bridal-look.jpg';
 import sunburstMirror from '../assets/images/bridal-sunburst-mirror.jpg';
+import mobileviewhome from '../assets/images/mobileviewhome.png';
 
 export const images = {
   heroBride,
@@ -18,4 +19,5 @@ export const images = {
   smilingPortrait,
   bengaliBride,
   sunburstMirror,
+  mobileviewhome,
 };

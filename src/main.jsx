@@ -8,7 +8,7 @@ import './styles/index.css';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <MotionConfig reducedMotion="user">
-      <BrowserRouter basename={import.meta.env.DEV ? undefined : '/mangalam'}>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
         <App />
       </BrowserRouter>
     </MotionConfig>

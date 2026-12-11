@@ -16,6 +16,8 @@ import CourseCard from '../components/shared/CourseCard.jsx';
 import EnquiryForm from '../components/shared/EnquiryForm.jsx';
 import WhatsAppButton from '../components/shared/WhatsAppButton.jsx';
 import Reveal from '../components/shared/Reveal.jsx';
+import MobileStickyAction from '../components/mobile/MobileStickyAction.jsx';
+import MobileCourseRow from '../components/mobile/MobileCourseRow.jsx';
 import { courses } from '../data/courses.js';
 import { courseFaqs } from '../data/faqs.js';
 import { images } from '../data/images.js';
@@ -67,8 +69,33 @@ export default function CoursesPage() {
         description="Professional Makeup Artist Course, Bridal Makeup Specialization and Advanced Hairstyling Course at Mangalam Academy. Enquire for admission."
       />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden pt-14 md:pt-20" aria-labelledby="courses-hero-heading">
+      {/* ---------- Mobile top (<768px): academy heading, wide image, course rows ---------- */}
+      <section className="px-5 pt-8 md:hidden" aria-labelledby="courses-mobile-heading">
+        <h1 id="courses-mobile-heading" className="font-display text-[34px] font-semibold leading-[1.12] text-espresso">
+          Makeup Academy
+        </h1>
+        <p className="mt-3 max-w-[320px] text-[15px] leading-relaxed text-body">
+          Comprehensive, hands-on makeup training to build a successful career in bridal and professional beauty.
+        </p>
+        <div className="mt-6 overflow-hidden rounded-[20px] border border-line">
+          <img
+            src={images.eyeDetail}
+            alt="Close-up of detailed eye makeup with shimmer eyeshadow and lashes"
+            fetchPriority="high"
+            decoding="async"
+            style={{ objectPosition: 'center 28%' }}
+            className="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+        <div className="mt-2 border-t border-line">
+          {courses.map((course) => (
+            <MobileCourseRow key={course.slug} course={course} />
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Desktop hero (unchanged ≥768px) ---------- */}
+      <section className="relative hidden overflow-hidden pt-14 md:block md:pt-20" aria-labelledby="courses-hero-heading">
         <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <Reveal>
@@ -108,8 +135,8 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* Available courses */}
-      <section id="courses-list" className="section-pad scroll-mt-24" aria-labelledby="available-courses-heading">
+      {/* Available courses — desktop grid only (mobile uses text rows above) */}
+      <section id="courses-list" className="section-pad hidden scroll-mt-24 md:block" aria-labelledby="available-courses-heading">
         <div className="shell">
           <SectionHeading
             eyebrow="Our Courses"
@@ -126,7 +153,7 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* Learning experience */}
+      {/* Learning experience (shared, responsive) */}
       <section className="section-pad bg-beige/60" aria-labelledby="learning-experience-heading">
         <div className="shell">
           <SectionHeading
@@ -134,14 +161,14 @@ export default function CoursesPage() {
             title="More Than Just Makeup Training"
             description="Skills, confidence and a professional foundation — everything a working makeup artist needs."
           />
-          <div className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2 md:mt-12 md:gap-y-10 lg:grid-cols-3">
             {learningAreas.map((area, index) => {
               const Icon = area.icon;
               return (
                 <Reveal key={area.title} delay={(index % 3) * 0.07}>
-                  <div className="border-t border-espresso/15 pt-6">
-                    <Icon className="h-7 w-7 text-[#9A7B4F]" strokeWidth={1.75} aria-hidden="true" />
-                    <h3 className="mt-4 font-display text-[21px] font-semibold text-espresso">{area.title}</h3>
+                  <div className="border-t border-espresso/15 pt-5 md:pt-6">
+                    <Icon className="h-6 w-6 text-[#9A7B4F] md:h-7 md:w-7" strokeWidth={1.75} aria-hidden="true" />
+                    <h3 className="mt-3 font-display text-[19px] font-semibold text-espresso md:mt-4 md:text-[21px]">{area.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-body">{area.text}</p>
                   </div>
                 </Reveal>
@@ -151,11 +178,11 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* Academy experience */}
+      {/* Academy experience (shared; stacked copy on mobile) */}
       <section className="section-pad" aria-labelledby="academy-experience-heading">
         <div className="shell">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[28px] border border-line">
+            <div className="relative overflow-hidden rounded-[20px] border border-line md:rounded-[28px]">
               <img
                 src={images.archLehenga}
                 alt="Bride in a red embroidered lehenga standing before a decorative floral arch"
@@ -164,9 +191,9 @@ export default function CoursesPage() {
                 className="aspect-[16/10] w-full object-cover sm:aspect-[16/8]"
                 style={{ objectPosition: 'center 25%' }}
               />
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-cream/95 p-6 shadow-soft backdrop-blur sm:inset-x-8 sm:bottom-8 sm:max-w-xl sm:p-8">
+              <div className="absolute inset-x-0 bottom-0 bg-cream/95 p-5 backdrop-blur sm:inset-x-8 sm:bottom-8 sm:rounded-2xl sm:p-8 sm:shadow-soft">
                 <p className="eyebrow">Inside the Academy</p>
-                <h2 id="academy-experience-heading" className="mt-3 font-display text-[26px] font-semibold leading-snug text-espresso sm:text-[30px]">
+                <h2 className="mt-3 font-display text-[24px] font-semibold leading-snug text-espresso sm:text-[30px]" id="academy-experience-heading">
                   Learn in a Real Studio Environment
                 </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-body">
@@ -179,17 +206,17 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* Admission process */}
+      {/* Admission process (shared, responsive) */}
       <section className="section-pad bg-beige/60" aria-labelledby="admission-process-heading">
         <div className="shell">
           <SectionHeading eyebrow="Admissions" title="Begin in Three Steps" align="center" className="mx-auto" />
-          <div className="mx-auto mt-12 grid max-w-5xl gap-10 sm:grid-cols-3 sm:gap-8">
+          <div className="mx-auto mt-8 grid max-w-5xl gap-8 sm:grid-cols-3 sm:gap-8 md:mt-12 md:gap-10">
             {admissionSteps.map((step, index) => (
               <Reveal key={step.title} delay={index * 0.08} className="flex flex-col items-center text-center">
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-gold font-display text-[22px] font-semibold text-espresso">
+                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold font-display text-[20px] font-semibold text-espresso md:h-16 md:w-16 md:text-[22px]">
                   {index + 1}
                 </span>
-                <h3 className="mt-5 font-display text-[21px] font-semibold text-espresso">{step.title}</h3>
+                <h3 className="mt-4 font-display text-[19px] font-semibold text-espresso md:mt-5 md:text-[21px]">{step.title}</h3>
                 <p className="mt-2 max-w-[280px] text-[15px] leading-relaxed text-body">{step.text}</p>
               </Reveal>
             ))}
@@ -197,11 +224,11 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* Enquiry form */}
-      <section id="admission-enquiry" className="section-pad scroll-mt-24" aria-labelledby="admission-enquiry-heading">
+      {/* Enquiry form — single render for all breakpoints (one id) */}
+      <section id="admission-enquiry" className="section-pad scroll-mt-20 pb-24" aria-labelledby="admission-enquiry-heading">
         <div className="shell">
           <Reveal>
-            <div className="grid gap-10 rounded-[28px] border border-line bg-cream p-6 shadow-soft sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-12">
+            <div className="grid gap-8 rounded-[24px] border border-line bg-cream p-5 shadow-soft sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-12">
               <div className="lg:col-span-5">
                 <p className="eyebrow">Admission Enquiry</p>
                 <h2 id="admission-enquiry-heading" className="mt-4 font-display text-[28px] font-semibold leading-tight text-espresso min-[400px]:text-[32px] md:text-[38px]">
@@ -227,9 +254,9 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* Course FAQs */}
+      {/* Course FAQs (shared; mobile accordion variant) */}
       <section className="section-pad bg-beige/60" aria-labelledby="course-faq-heading">
-        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="shell grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <SectionHeading
               eyebrow="Student Questions"
@@ -238,10 +265,17 @@ export default function CoursesPage() {
             />
           </div>
           <Reveal delay={0.08} className="lg:col-span-8">
-            <Accordion items={courseFaqs} idPrefix="course-faq" />
+            <div className="md:hidden">
+              <Accordion items={courseFaqs} idPrefix="course-faq-m" variant="mobile" />
+            </div>
+            <div className="hidden md:block">
+              <Accordion items={courseFaqs} idPrefix="course-faq" />
+            </div>
           </Reveal>
         </div>
       </section>
+
+      <MobileStickyAction label="Enquire for Admission" href="#admission-enquiry" />
     </>
   );
 }

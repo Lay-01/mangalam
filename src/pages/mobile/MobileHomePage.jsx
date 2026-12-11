@@ -1,101 +1,74 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { Flower2 } from 'lucide-react';
 import Reveal from '../../components/shared/Reveal.jsx';
 import { images } from '../../data/images.js';
 
 /*
- * Mobile-only (<768px) Two-Journey landing page.
- * Initial viewport shows ONLY: header (logo + hamburger), welcome section,
- * and the two journey cards. No scrolling content below — customers must
- * navigate via a journey card or the hamburger sidebar to reach any other page.
- * Desktop (>=768px) is untouched.
+ * Mobile-only (<768px) homepage matching the reference mock:
+ * left column = "Beauty at Mangalam." + thin gold rule with star
+ * flourish at its foot; right = tall arch portrait; caption centered
+ * below; two full-width stacked CTAs (solid espresso / outline).
+ * Desktop (>=768px) handled by HomePage's hidden md:contents block.
  */
 export default function MobileHomePage() {
   return (
-    <div className="md:hidden min-h-screen">
-      {/* ---------- Welcome ---------- */}
-      <section className="px-5 pt-10 min-[400px]:pt-12" aria-label="Introduction">
-        <Reveal>
-          <p className="eyebrow">Welcome to Mangalam</p>
-          <h1 className="mt-4 font-display text-[34px] font-semibold leading-[1.15] text-espresso min-[400px]:text-[36px]">
-            Your beauty journey starts here.
-          </h1>
-          <p className="mt-3 text-[16px] leading-relaxed text-body">What are you looking for today?</p>
-        </Reveal>
-      </section>
+    <div className="md:hidden">
+      <section aria-label="Introduction" className="px-5 pt-5">
+        {/* Side-by-side hero: left rules + heading, right arch portrait.
+            Height is driven by the portrait; the left column stretches
+            to match so the gold rule + flourish anchor its foot. */}
+        <div className="flex items-stretch gap-4">
+          <Reveal className="flex shrink-0 flex-col">
+            <div className="flex flex-1 items-start gap-3 pl-2.5 pt-2">
+              <div aria-hidden="true" className="flex h-full flex-col items-center">
+                {/* Thin gold vertical rule with a small serif star at the foot */}
+                <span className="w-px flex-1 bg-[#C3A06B]" />
+                <Flower2 className="mt-1.5 h-4 w-4 shrink-0 text-[#C3A06B]" strokeWidth={1.5} aria-hidden="true" />
+              </div>
 
-      {/* ---------- Journey 1 — Makeup Services ---------- */}
-      <section className="px-5 pt-8" aria-label="Book makeup services">
-        <Reveal>
-          <Link
-            to="/services"
-            className="group flex items-center gap-4 rounded-[20px] bg-gold p-5 shadow-sm transition-all duration-200 hover:bg-gold-hover active:scale-[0.99] min-[400px]:gap-5"
-            aria-label="I want to book makeup — explore services"
-          >
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso/70">
-                For your special day
-              </span>
-              <span className="mt-2 block font-display text-[26px] font-semibold leading-[1.15] text-espresso">
-                I want to book makeup.
-              </span>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-espresso underline-offset-4 group-hover:underline">
-                Explore Services
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </span>
-            </span>
-            <span className="w-[38%] shrink-0 overflow-hidden rounded-[14px] border border-espresso/10 min-[400px]:w-[40%]">
+              <h1 className="font-display text-[28px] font-semibold leading-[1.15] text-espresso min-[400px]:text-[32px]">
+                Beauty at
+                <br />
+                Mangalam.
+              </h1>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="min-w-0 flex-1">
+            <div className="relative ml-auto w-full max-w-[252px]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-x-1.5 -bottom-1.5 -top-1.5 rounded-b-[24px] rounded-t-[999px] border border-[#C9A86A] min-[400px]:-inset-x-2 min-[400px]:-bottom-2 min-[400px]:-top-2"
+              />
               <img
-                src={images.heroBride}
-                alt="Indian bride in a red lehenga with gold jewellery and mehndi, smiling with eyes closed"
+                src={images.mobileviewhome}
+                alt="Bride in a red and gold saree blouse with temple jewellery, glancing over her shoulder"
                 fetchPriority="high"
                 decoding="async"
-                className="aspect-[4/5] w-full object-cover"
-                style={{ objectPosition: 'center 22%' }}
+                className="relative aspect-[1/2] w-full rounded-b-[20px] rounded-t-[999px] border border-[#C9A86A] object-cover"
               />
-            </span>
-          </Link>
-        </Reveal>
+            </div>
+          </Reveal>
+        </div>
+
+        <p className="mt-5 text-center text-[15px] font-medium text-espresso">Makeup Academy &amp; Bridal Studio</p>
       </section>
 
-      {/* ---------- Journey 2 — Makeup Academy ---------- */}
-      <section className="px-5 pt-4" aria-label="Learn makeup at the academy">
-        <Reveal delay={0.06}>
+      <section aria-label="Choose your journey" className="px-5 pb-10 pt-7">
+        <Reveal delay={0.08} className="flex flex-col gap-3">
+          <Link
+            to="/services"
+            aria-label="Book Makeup — explore services"
+            className="flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-espresso px-5 py-3.5 font-display text-[19px] font-semibold text-cream transition-colors hover:bg-[#5a3528] active:bg-[#33200f]"
+          >
+            Book Makeup
+          </Link>
           <Link
             to="/courses"
-            className="group flex items-center gap-4 rounded-[20px] border border-line bg-beige p-5 shadow-sm transition-all duration-200 hover:bg-gold-soft active:scale-[0.99] min-[400px]:gap-5"
-            aria-label="I want to learn makeup — discover courses"
+            aria-label="Explore Courses — view academy courses"
+            className="flex min-h-[56px] w-full items-center justify-center rounded-[18px] border-[1.5px] border-espresso bg-transparent px-5 py-3.5 font-display text-[19px] font-semibold text-espresso transition-colors hover:bg-espresso hover:text-cream"
           >
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A7B4F]">
-                For aspiring artists
-              </span>
-              <span className="mt-2 block font-display text-[26px] font-semibold leading-[1.15] text-espresso">
-                I want to learn makeup.
-              </span>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-espresso underline-offset-4 group-hover:underline">
-                Discover Courses
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </span>
-            </span>
-            <span className="w-[38%] shrink-0 overflow-hidden rounded-[14px] border border-espresso/10 min-[400px]:w-[40%]">
-              <img
-                src={images.eyeDetail}
-                alt="Close-up of professional eye makeup with shimmer eyeshadow and lashes"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full object-cover"
-                style={{ objectPosition: 'center 28%' }}
-              />
-            </span>
+            Explore Courses
           </Link>
         </Reveal>
       </section>

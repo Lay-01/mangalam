@@ -1,4 +1,5 @@
-import { Gem, GraduationCap, HeartHandshake, Sparkles } from 'lucide-react';
+import { ArrowRight, Gem, GraduationCap, HeartHandshake, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Seo from '../components/shared/Seo.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
 import ConversionCTA from '../components/shared/ConversionCTA.jsx';
@@ -46,8 +47,8 @@ export default function AboutPage() {
       />
 
       {/* Our story */}
-      <section className="pt-14 md:pt-20" aria-labelledby="about-story-heading">
-        <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <section className="pt-8 md:pt-20" aria-labelledby="about-story-heading">
+        <div className="shell grid items-center gap-8 lg:gap-16 lg:grid-cols-2">
           <div>
             <Reveal>
               <p className="eyebrow">About Mangalam</p>
@@ -66,6 +67,22 @@ export default function AboutPage() {
                 Our work is guided by a simple belief: makeup should never mask who you are. It should reveal your
                 best self — and, for our students, reveal a career they can be proud of.
               </p>
+              <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <Link
+                  to="/services"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[20px] border border-line bg-cream px-5 py-2.5 text-[15px] font-semibold text-espresso shadow-sm transition-colors hover:bg-gold hover:text-espresso"
+                >
+                  <ArrowRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  View Makeup Services
+                </Link>
+                <Link
+                  to="/courses"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[20px] border border-line bg-cream px-5 py-2.5 text-[15px] font-semibold text-espresso shadow-sm transition-colors hover:bg-gold hover:text-espresso"
+                >
+                  <ArrowRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  Explore the Academy
+                </Link>
+              </div>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="relative mx-auto w-full max-w-[520px] lg:max-w-none">

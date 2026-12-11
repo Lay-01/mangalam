@@ -45,7 +45,7 @@ export default function ContactPage() {
         description="Contact Mangalam for bridal makeup bookings and makeup course admissions. Send an enquiry or reach us on WhatsApp."
       />
 
-      <section className="pt-14 md:pt-20" aria-labelledby="contact-heading">
+      <section className="pt-8 md:pt-20" aria-labelledby="contact-heading">
         <div className="shell max-w-3xl">
           <p className="eyebrow">Get in Touch</p>
           <h1
@@ -61,9 +61,22 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="pb-20 pt-12 md:pb-24" aria-label="Contact Mangalam">
+      <section className="pb-16 md:pb-24" aria-label="Contact Mangalam">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="flex flex-col gap-5 lg:col-span-5">
+          {/* Mobile-first: enquiry form first, full width */}
+          <Reveal className="lg:col-span-12 lg:col-start-1">
+            <div className="rounded-[24px] border border-line bg-cream p-6 shadow-soft md:p-10 lg:p-12">
+              <h2 className="font-display text-[28px] font-semibold text-espresso mb-6">Send an Enquiry</h2>
+              <p className="text-[15px] leading-relaxed text-body mb-8">
+                Share your details and message — your enquiry will be prepared for WhatsApp, or simply continue the
+                conversation with Mangalam there.
+              </p>
+              <EnquiryForm mode="contact" idPrefix="contact" />
+            </div>
+          </Reveal>
+
+          {/* Desktop-only: journey cards + studio details + WhatsApp */}
+          <div className="hidden lg:block lg:col-span-7 lg:col-start-1 order-first lg:order-last">
             <Reveal>
               <button
                 type="button"
@@ -103,7 +116,7 @@ export default function ContactPage() {
 
             {detailRows.length > 0 ? (
               <Reveal delay={0.1}>
-                <div className="rounded-[20px] border border-line bg-cream p-6">
+                <div className="mt-8 rounded-[20px] border border-line bg-cream p-6">
                   <h2 className="font-display text-[21px] font-semibold text-espresso">Studio Details</h2>
                   <ul className="mt-5 flex flex-col gap-5">
                     {detailRows.map((row) => {
@@ -155,19 +168,6 @@ export default function ContactPage() {
               </Reveal>
             ) : null}
           </div>
-
-          <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="h-full rounded-[24px] border border-line bg-cream p-6 shadow-soft sm:p-10">
-              <h2 className="font-display text-[28px] font-semibold text-espresso">Send an Enquiry</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-body">
-                Share your details and message — your enquiry will be prepared for WhatsApp, or simply continue the
-                conversation with Mangalam there.
-              </p>
-              <div className="mt-7">
-                <EnquiryForm mode="contact" idPrefix="contact" />
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
     </>

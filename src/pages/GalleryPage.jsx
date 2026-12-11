@@ -88,7 +88,7 @@ export default function GalleryPage() {
         description="A glimpse into Mangalam's bridal artistry, special occasion looks and creative makeup work."
       />
 
-      <section className="pt-14 md:pt-20" aria-labelledby="gallery-heading">
+      <section className="pt-8 md:pt-20" aria-labelledby="gallery-heading">
         <div className="shell max-w-3xl">
           <p className="eyebrow">Our Portfolio</p>
           <h1
@@ -106,7 +106,7 @@ export default function GalleryPage() {
       <section className="pb-20 pt-10 md:pb-24" aria-label="Photo gallery">
         <div className="shell">
           <div
-            className="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex flex-wrap gap-x-5 gap-y-1 pb-1 md:flex-nowrap md:gap-2 md:overflow-x-auto md:pb-2 md:[-ms-overflow-style:none] md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden"
             role="group"
             aria-label="Filter photos by category"
           >
@@ -118,10 +118,10 @@ export default function GalleryPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setActiveFilter(filter)}
-                  className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors duration-200 ${
+                  className={`relative inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-1 py-2 text-[14px] font-semibold transition-colors duration-200 md:min-h-[44px] md:rounded-full md:px-5 md:py-2.5 ${
                     active
-                      ? 'bg-gold text-espresso shadow-sm'
-                      : 'border border-line bg-cream text-espresso/75 hover:border-gold-hover hover:text-espresso'
+                      ? 'text-espresso after:absolute after:inset-x-1 after:bottom-1 after:h-[3px] after:rounded-full after:bg-gold md:bg-gold md:shadow-sm md:after:hidden'
+                      : 'text-espresso/60 hover:text-espresso md:border md:border-line md:bg-cream md:text-espresso/75 md:hover:border-gold-hover'
                   }`}
                 >
                   {filter}
@@ -138,7 +138,7 @@ export default function GalleryPage() {
 
           {visible.length > 0 ? (
             <>
-              <div className="mt-6 grid grid-cols-1 gap-5 min-[400px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 gap-3 md:gap-5 md:grid-cols-3 xl:grid-cols-4">
                 {visible.map((image, index) => (
                   <Reveal key={image.id} delay={(index % 4) * 0.05}>
                     <button
@@ -193,7 +193,7 @@ export default function GalleryPage() {
             role="dialog"
             aria-modal="true"
             aria-label={`Photo: ${currentImage.caption}`}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-espresso/95 p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-espresso p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

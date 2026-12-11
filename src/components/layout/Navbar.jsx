@@ -14,13 +14,6 @@ function desktopLinkClass(isActive) {
   }`;
 }
 
-// The homepage has its own minimal mobile header (logo + hamburger, <768px).
-// On that page/range the standard header's Book pill is hidden; the drawer
-// (via the mobile header) still offers Book Now. Other pages are unaffected.
-function isMobileHome(location) {
-  return location.pathname === '/';
-}
-
 export default function Navbar() {
   const { openBooking } = useBooking();
   const location = useLocation();
@@ -47,14 +40,12 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-[80] border-b backdrop-blur transition-all duration-200 ${
+        className={`sticky top-0 z-[80] border-b backdrop-blur transition-all duration-200 max-md:hidden ${
           scrolled ? 'border-line bg-ivory shadow-[0_6px_24px_rgba(66,37,28,0.06)]' : 'border-line/60 bg-ivory/90'
-        } ${isMobileHome(location) ? 'max-md:hidden' : ''}`}
+        }`}
       >
         <div className="shell flex h-[60px] items-center justify-between gap-3 lg:h-20 lg:gap-4">
-          <span className={isMobileHome(location) ? 'max-md:hidden' : ''}>
-            <Logo />
-          </span>
+          <Logo />
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -166,7 +157,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => openBooking()}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-[14px] font-semibold text-espresso shadow-sm transition-all duration-200 hover:bg-gold-hover sm:min-h-[44px] sm:gap-2 sm:px-5 sm:text-[15px] ${isMobileHome(location) ? 'max-md:hidden' : ''}`}
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-[14px] font-semibold text-espresso shadow-sm transition-all duration-200 hover:bg-gold-hover sm:min-h-[44px] sm:gap-2 sm:px-5 sm:text-[15px]"
             >
               Book
               <span className="hidden sm:inline">Now</span>

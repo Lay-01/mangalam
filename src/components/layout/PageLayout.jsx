@@ -1,15 +1,10 @@
 import { Outlet } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar.jsx';
-import BottomNav from './BottomNav.jsx';
 import Footer from './Footer.jsx';
-import MobileHomeHeader from '../../pages/mobile/MobileHomeHeader.jsx';
+import MobileHeader from '../mobile/MobileHeader.jsx';
 import { BookingProvider } from './BookingContext.jsx';
 
 export default function PageLayout() {
-  const location = useLocation();
-  const isMobileHome = location.pathname === '/';
-
   return (
     <BookingProvider>
       <div className="flex min-h-screen flex-col overflow-x-clip bg-ivory">
@@ -20,12 +15,11 @@ export default function PageLayout() {
           Skip to content
         </a>
         <Navbar />
-        <MobileHomeHeader />
-        <main id="main-content" className={`flex-1 ${isMobileHome ? 'pb-0' : 'pb-[62px] lg:pb-0'}`}>
+        <MobileHeader />
+        <main id="main-content" className="flex-1">
           <Outlet />
         </main>
-        <Footer className={isMobileHome ? 'max-md:hidden' : ''} />
-        {!isMobileHome && <BottomNav />}
+        <Footer />
       </div>
     </BookingProvider>
   );
