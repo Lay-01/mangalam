@@ -57,9 +57,9 @@ export default function Footer({ className = '' }) {
               href={whatsappLink}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex min-h-[36px] items-center justify-center gap-2 rounded-full border border-gold bg-transparent px-4 py-1.5 text-[12px] font-medium text-gold transition-colors hover:bg-gold hover:text-espresso"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-2 pl-2.5 text-[14px] font-medium text-[#22C55E] transition-colors hover:text-[#16a34a]"
             >
-              <MessageCircle className="h-[14px] w-[14px] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <MessageCircle className="h-[17px] w-[17px] shrink-0" strokeWidth={1.75} aria-hidden="true" />
               WhatsApp
             </a>
           ) : null}

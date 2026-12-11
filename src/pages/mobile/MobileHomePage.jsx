@@ -6,11 +6,11 @@ import { images } from '../../data/images.js';
 
 /*
  * Mobile-only (<768px) homepage matching the reference mock:
- * left column = "Beauty at Mangalam." + thin gold rule with star
- * flourish at its foot; right = tall arch portrait; caption centered
- * below; two full-width stacked CTAs (solid espresso / outline).
- * Clicking Book Makeup / Explore Courses shows a micro loading overlay
- * (~350ms) before navigating.
+ * left column = "Beauty at Mangalam." + gold rule with star flourish
+ * at its foot; right = tall arch portrait; caption centered below;
+ * two full-width stacked CTAs (solid espresso / outline).
+ * Clicking Book Makeup / Explore Courses shows a micro makeup loader
+ * (brush dots + soft pink) for ~350ms before navigating.
  * Desktop (>=768px) handled by HomePage's hidden md:contents block.
  */
 export default function MobileHomePage() {
@@ -36,13 +36,36 @@ export default function MobileHomePage() {
     <div className="md:hidden">
       {pending ? (
         <div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-ivory"
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 bg-ivory px-5"
           role="status"
           aria-label={`Loading ${journeyTitles[pending]}…`}
         >
-          <p className="font-display text-[18px] font-semibold leading-tight text-espresso">
+          <p className="font-display text-[20px] font-semibold leading-tight text-espresso">
             Loading {journeyTitles[pending]}…
           </p>
+          {/* Lipstick applicator illustration: gold base + rose tip with a pulse */}
+          <svg
+            width="56"
+            height="112"
+            viewBox="0 0 56 112"
+            fill="none"
+            aria-hidden="true"
+            className="animate-pulse"
+          >
+            {/* gold case */}
+            <rect x="10" y="44" width="36" height="62" rx="10" fill="#EBC692" stroke="#42251C" strokeWidth="1.5" />
+            {/* lipstick bullet */}
+            <path
+              d="M20 44V22c0-3 1.4-5 4-6.5C26 9 30 9 32 15.5c2.6 1.5 4 3.5 4 6.5v22z"
+              fill="#C87A7A"
+              stroke="#42251C"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+            {/* neck ring */}
+            <rect x="16" y="52" width="24" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.6" stroke="#42251C" strokeWidth="1" />
+          </svg>
+          <p className="text-center text-[13px] font-medium text-muted">Getting your look ready…</p>
         </div>
       ) : null}
 
@@ -59,11 +82,16 @@ export default function MobileHomePage() {
                 <Flower2 className="mt-1.5 h-4 w-4 shrink-0 text-[#C3A06B]" strokeWidth={1.5} aria-hidden="true" />
               </div>
 
-              <h1 className="font-display text-[28px] font-semibold leading-[1.15] text-espresso min-[400px]:text-[32px]">
-                Beauty at
-                <br />
-                Mangalam.
-              </h1>
+              <div>
+                <h1 className="font-display text-[28px] font-semibold leading-[1.15] text-espresso min-[400px]:text-[32px]">
+                  Beauty at
+                  <br />
+                  Mangalam.
+                </h1>
+                <p className="mt-3 max-w-[140px] font-display text-[12.5px] font-semibold leading-[1.5] text-muted">
+                  Bridal · Party · Academy
+                </p>
+              </div>
             </div>
           </Reveal>
 
